@@ -23,6 +23,8 @@ fi
 if [ "${ENABLE_MODS}" = "true" ]; then
   echo "Modding Headless files"
 
+  /tools/rodger/rodger setup /home/container/Headless
+
   /tools/rodger/rodger sync
 
   # Create Libraries directory for RML to live in
@@ -54,10 +56,6 @@ if [ "${KEEP_IN_SYNC}" = "true" ]; then
   rm -r ${HEADLESS_DIRECTORY}/rml_libs/*
   echo "Deleted old files to stay in sync"
 fi
-
-  # Download ResoniteModLoader and Harmony
-  /tools/rodger/rodger install resonitemodloader
-  /tools/rodger/rodger install harmony
 
   # If automatic mod updating is enabled, download the requested mods
   if [ "${ENABLE_AUTO_MOD_UPDATE}" = "true" ]; then
