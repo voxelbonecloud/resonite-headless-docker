@@ -44,16 +44,17 @@ RUN	mkdir /Config \
 
 RUN	mkdir -p /home/container/.config/Rodger \
 	mkdir -p /home/container/.cache \
-	&& chown -R container:container /home/container/.cache
+	mkdir -p /home/container/.local/state \
+	&& chown -R container:container /home/container/.cache \
+	&& chown -R container:container /home/container/.config/Rodger \
+	&& chown -R container:container /home/container/.local/state
 
-COPY	./templates/rodger/config.ron /home/container/.config/Rodger/config.ron 
 COPY	./templates/engineconfig/Config.json /tools/Config.json
 COPY	./templates/engineconfig/ConfigPortrange.json /tools/ConfigPortrange.json
 RUN	chown -R container:container /home/container/.config
 
 RUN	mkdir -p /RML /RML/rml_mods /RML/rml_libs /RML/rml_config \
 	&& chown -R container:container /RML
-USER	container
 
 USER	container
 ENV	USER=container 
