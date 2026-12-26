@@ -1,4 +1,4 @@
-FROM	rust:1.97-trixie AS rodger-build
+FROM	rust:1.100-trixie AS rodger-build
 
 RUN	apt-get update \
 	&& apt-get install git -y \
